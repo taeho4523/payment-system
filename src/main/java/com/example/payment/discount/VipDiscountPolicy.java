@@ -5,7 +5,7 @@ import com.example.payment.order.Order;
 import org.springframework.stereotype.Component;
 
 @Component
-public class VipDiscountPolicy implements DiscountPolicy {
+public class VipDiscountPolicy implements GradeDiscountPolicy {
 
 	private static final long DISCOUNT_AMOUNT = 1000L;
 

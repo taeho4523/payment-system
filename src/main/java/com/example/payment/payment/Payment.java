@@ -1,9 +1,13 @@
 package com.example.payment.payment;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.example.payment.discount.DiscountHistory;
 import com.example.payment.order.Order;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -14,6 +18,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -42,6 +47,8 @@ public class Payment {
 	@Column(nullable = false)
 	private LocalDateTime paidAt;
 
+	@OneToMany(mappedBy = "payment", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<DiscountHistory> discountHistories = new ArrayList<>();
 	@Builder
 	private Payment(Order order, long finalPrice, PaymentMethod paymentMethod, LocalDateTime paidAt) {
 		if(finalPrice<0){
@@ -51,5 +58,9 @@ public class Payment {
 		this.finalPrice = finalPrice;
 		this.paymentMethod = paymentMethod;
 		this.paidAt = paidAt;
+	}
+
+	public void addDiscountHistory(DiscountHistory discountHistory){
+		this.discountHistories.add(discountHistory);
 	}
 }

@@ -5,7 +5,7 @@ import com.example.payment.order.Order;
 import org.springframework.stereotype.Component;
 
 @Component
-public class VvipDiscountPolicy implements DiscountPolicy {
+public class VvipDiscountPolicy implements GradeDiscountPolicy {
 
 	private static final double DISCOUNT_RATE=0.10;
 	@Override
